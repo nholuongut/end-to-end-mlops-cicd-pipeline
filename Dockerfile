@@ -1,0 +1,20 @@
+FROM python:3.10-slim
+MAINTAINER Nho Luong <luongutnho@hotmail.com>
+WORKDIR /app
+
+# Copy scripts
+COPY model/train.py ./train.py
+COPY endpoints/serve.py ./serve.py
+
+# Install dependencies
+RUN pip install --no-cache-dir scikit-learn joblib flask gunicorn
+
+# Run training to create model
+RUN python train.py
+
+# Confirm model exists
+RUN ls -lh ./models/nholu_model.joblib
+
+EXPOSE 8080
+
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "serve:app"]

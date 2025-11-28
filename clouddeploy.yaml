@@ -1,0 +1,34 @@
+# Cloud Deploy configuration for deploying the nholu model to Cloud Run
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+  name: nholu-model-pipeline
+  description: Deployment pipeline for the nholu model.
+serialPipeline:
+  stages:
+    - targetId: staging-environment
+      profiles: []
+    - targetId: production-environment
+      profiles: []
+
+---
+# Staging Target Configuration
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: staging-environment
+description: Staging Cloud Run environment for the nholu model.
+requireApproval: false 
+run:
+  location: projects/ci-cd-467305/locations/asia-south1
+
+---
+# Prodction Target Configuration
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: production-environment
+description: Production Cloud Run environment for the nholu model.
+requireApproval: true 
+run:
+  location: projects/ci-cd-467305/locations/asia-south1

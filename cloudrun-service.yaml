@@ -1,0 +1,16 @@
+# Cloud Deploy configuration for deploying the NhoLu model to Cloud Run
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: nholu-model-service
+spec:
+  template:
+    spec:
+      containers:
+        - image: nholu-model-image
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"

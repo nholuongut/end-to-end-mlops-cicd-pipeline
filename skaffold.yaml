@@ -1,0 +1,8 @@
+# Skaffold configuration for deploying the Nholu model to Cloud Run
+apiVersion: skaffold/v4beta1
+kind: Config
+manifests:
+  rawYaml:
+  - cloudrun-service.yaml
+deploy:
+  cloudrun: {}
